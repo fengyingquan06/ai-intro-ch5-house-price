@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>房价回归实验运行结果</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; color: #183348; background: #eef4f8; font: 16px/1.5 system-ui,sans-serif }
+main { max-width: 1050px; margin: auto; padding: 22px 28px 24px }
+h1 { margin: 0 0 5px; font-size: 30px }
+p { margin: 0 0 13px; color: #435b70 }
+code { font-size: 0.95em; color: #154779 }
+section { padding: 12px 20px; background: white; border: 1px solid #d7e2ec; border-radius: 12px }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; text-align: right }
+th,td { padding: 5px 8px; border-bottom: 1px solid #e5edf4 }
+th:first-child { text-align: left }
+thead th { color: #435b70; font-size: 14px }
+svg { display: block; width: min(100%, 700px); margin: 4px auto 0; fill: #435b70; font-size: 15px }
+.legend { text-align: center; margin: 0; font-size: 14px; color: #435b70 }
+.legend span { display: inline-block; margin-left: 10px }
+@media (max-width: 640px) { main { padding: 12px } section { overflow: auto } table { min-width: 520px } }
+</style>
+<main>
+<h1>录入错误如何影响房价预测</h1>
+<p><code>python3 experiment.py</code> · 种子 42 · 学习率 0.18 · 更新 25 次 · 固定留出 14 条</p>
+<section>
+<table>
+<thead><tr><th>实验组</th><th>训练样本数</th><th>测试 MSE（万元²）</th><th>测试 R²</th><th>斜率（万元/㎡）</th><th>98㎡ 预测（万元）</th></tr></thead>
+<tbody>{{ROWS}}</tbody>
+</table>
+{{CHART}}
+<p class="legend"><span style="color:#6689a2">● 原始训练点</span><span>○ 留出点</span><span style="color:#bf452d">● 异常记录　━ 保留错误</span><span style="color:#265db0">━ 原始训练集</span><span style="color:#06836c">┄ 排除标记错误</span></p>
+</section>
+</main>
+</html>
